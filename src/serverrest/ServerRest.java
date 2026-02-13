@@ -34,7 +34,7 @@ public class ServerRest {
             HttpServer server = HttpServer.create(new InetSocketAddress(porta), 0);
             
             // Registra gli handler per gli endpoint
-            server.createContext("/api/V2/calcola/post", new PostHandlerV1());
+            server.createContext("/api/V2/calcola/post", new PostHandlerV3());
             server.createContext("/api/V2/calcola/get", new GetHandlerV2());
             
             // Endpoint di benvenuto
