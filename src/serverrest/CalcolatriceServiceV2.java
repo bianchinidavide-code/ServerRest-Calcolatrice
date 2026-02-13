@@ -62,7 +62,7 @@ public class CalcolatriceServiceV2 {
 
             case "RADICE":
             case "SQRT":
-                return Math.pow(operando1, 1.0 / 2);
+                return Math.pow(operando1, 1.0 / operando2);
 
    
             default:
