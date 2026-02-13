@@ -19,8 +19,6 @@ public class OperazioneResponseV2 {
     private String operatore;
     private double risultato;
     private String operazione;
-
-// Campi aggiuntivi per v2
     private String timestamp;
     private String versione_api;
     private String request_id;
@@ -31,12 +29,9 @@ public class OperazioneResponseV2 {
         this.operando2 = op2;
         this.operatore = oper;
         this.risultato = ris;
-        this.operazione = String.format("%.2f %s %.2f = %.2f",
-                op1, oper, op2, ris);
+        this.operazione = String.format("%.2f %s %.2f = %.2f", op1, oper, op2, ris);
 
-// Metadata automatici
-        this.timestamp = LocalDateTime.now().format(
-                DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+        this.timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
         this.versione_api = "2.0";
         this.request_id = UUID.randomUUID().toString();
     }

@@ -49,11 +49,26 @@ public class CalcolatriceServiceV2 {
                     throw new IllegalArgumentException("Divisione per zero non consentita");
                 }
                 return operando1 / operando2;
-                
+
+            case "POTENZA":
+            case "POW":
+            case "^":
+                return Math.pow(operando1, operando2);
+
+            case "MODULO":
+            case "MOD":
+            case "%":
+                return operando1 % operando2;
+
+            case "RADICE":
+            case "SQRT":
+                return Math.pow(operando1, 1.0 / 2);
+
+   
             default:
                 throw new IllegalArgumentException(
                     "Operatore non valido: " + operatore + 
-                    ". Operatori consentiti: SOMMA, SOTTRAZIONE, MOLTIPLICAZIONE, DIVISIONE"
+                    ". Operatori consentiti: SOMMA, SOTTRAZIONE, MOLTIPLICAZIONE, DIVISIONE, POTENZA, MODULO, RADICE"
                 );
         }
     }
